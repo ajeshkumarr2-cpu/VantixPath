@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiter Portal Sign In - VantixPath</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --color-primary: #2557a7;
+      --color-primary-hover: #1e4686;
+      --color-bg-dark: #070a13;
+      --color-border-dark: rgba(255, 255, 255, 0.08);
+      --color-card-dark: rgba(16, 22, 40, 0.65);
+      --color-rose: #f43f5e;
+      --color-emerald: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg-dark);
+      background: radial-gradient(circle at 50% 50%, #16203d 0%, #070a13 100%);
+      color: white;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Glassmorphic Sign In Card */
+    .login-container {
+      width: 440px;
+      max-width: 90%;
+      background: var(--color-card-dark);
+      border: 1px solid var(--color-border-dark);
+      backdrop-filter: blur(16px);
+      padding: 44px 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+      animation: zoomIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-primary) 0%, #3b82f6 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 24px;
+      color: white;
+      box-shadow: 0 4px 14px rgba(37, 87, 167, 0.4);
+      margin-bottom: 12px;
+    }
+
+    .brand-header h1 {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-header p {
+      font-size: 13px;
+      color: #8e9db3;
+      margin-top: 4px;
+    }
+
+    /* Form Fields */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 500;
+      color: #8e9db3;
+    }
+
+    .form-group input {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--color-border-dark);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: white;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+
+
+    /* Submit Button */
+    .btn-submit {
+      width: 100%;
+      background-color: var(--color-primary);
+      color: white;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(37, 87, 167, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--color-primary-hover);
+      box-shadow: 0 6px 16px rgba(37, 87, 167, 0.4);
+    }
+
+    .btn-submit:disabled {
+      background-color: #1e293b;
+      color: #475569;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Error Alert */
+    .error-alert {
+      background-color: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 20px;
+      display: none;
+      animation: shake 0.3s ease-in-out;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-4px);
+      }
+
+      75% {
+        transform: translateX(4px);
+      }
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      color: #8e9db3;
+      text-decoration: none;
+      font-size: 12px;
+      transition: all 0.3s;
+    }
+
+    .back-home:hover {
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+    <div class="brand-header">
+      <div class="brand-logo">VP</div>
+      <h1>Secure Sign In</h1>
+      <p>Access your candidate dashboard or recruitment workspace</p>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="errorAlert" class="error-alert">Invalid credentials. Please try again.</div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" required placeholder="user@vantixpath.app">
+      </div>
+      <div class="form-group" style="margin-bottom: 24px;">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••">
+      </div>
+
+
+
+      <button type="submit" class="btn-submit" id="btnSubmit">
+        <span class="spinner" id="btnSpinner"></span>
+        <span id="btnText">Sign In to Account</span>
+      </button>
+    </form>
+
+    <a href="index.html" class="back-home">← Back to Careers Job Board</a>
+  </div>
+
+  <!-- Firebase Auth Module -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    // Your exact VantixPath Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDa1SHuUG4iADyqR6FS7JbGFTz91sIqC1s",
+      authDomain: "vantix-path.firebaseapp.com",
+      databaseURL: "https://vantix-path-default-rtdb.firebaseio.com/",
+      projectId: "vantix-path",
+      storageBucket: "vantix-path.firebasestorage.app",
+      messagingSenderId: "783796722495",
+      appId: "1:783796722495:android:88e9d420cebef8d3c8918a"
+    };
+
+    // Init Firebase & Auth
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Dom Selection
+    const loginForm = document.getElementById("loginForm");
+    const loginEmail = document.getElementById("loginEmail");
+    const loginPassword = document.getElementById("loginPassword");
+
+    const errorAlert = document.getElementById("errorAlert");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const btnSpinner = document.getElementById("btnSpinner");
+    const btnText = document.getElementById("btnText");
+
+    // Check url search parameters for unauthorized access errors
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("error") === "unauthorized") {
+      errorAlert.style.display = "block";
+      errorAlert.innerText = "Access Denied: Certified Recruiter Account Required.";
+    }
+
+
+
+    // Form submit listener
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = loginEmail.value.trim();
+      const password = loginPassword.value;
+
+      // Loading state
+      errorAlert.style.display = "none";
+      btnSubmit.disabled = true;
+      btnSpinner.style.display = "block";
+      btnText.innerText = "Signing in...";
+
+      signInWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          const user = userCredential.user;
+          // Redirect recruiters to admin panel, and other candidates directly to the careers board (client page)
+          if (user.email === "ajeshkumar.r2@gmail.com") {
+            window.location.href = "admin.html";
+          } else {
+            window.location.href = "index.html";
+          }
+        })
+        .catch((error) => {
+          console.error("Sign in error:", error);
+          btnSubmit.disabled = false;
+          btnSpinner.style.display = "none";
+          btnText.innerText = "Sign In to Account";
+
+          errorAlert.style.display = "block";
+          errorAlert.innerText = error.message.replace("Firebase:", "").trim();
+        });
+    });
+  </script>
+
+</body>
+
+</html>

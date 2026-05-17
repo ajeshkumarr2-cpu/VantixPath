@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VantixPath Careers - Find Your Next Role</title>
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="careers.css">
+</head>
+<body>
+
+  <!-- Toast Notification Alerts -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Landing Portal Navbar -->
+  <header class="careers-nav">
+    <div class="nav-brand">
+      <div class="brand-logo">VP</div>
+      <div class="brand-text">VantixPath <span>Careers</span></div>
+    </div>
+    <div class="nav-links" id="navAuthSection">
+      <!-- Loading indicator resolved dynamically by careers.js -->
+      <span style="font-size: 12px; color: var(--color-text-muted);">Verifying status...</span>
+    </div>
+  </header>
+
+  <!-- Hero Job Search Section -->
+  <section class="careers-hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <h1>Find your next opportunity</h1>
+      <p>Discover live roles posted directly by certified recruiter networks</p>
+      
+      <!-- Combined Search Bar -->
+      <div class="search-bar-container">
+        <div class="search-field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="keywordSearch" placeholder="Job title, keyword, or company...">
+        </div>
+        <div class="divider"></div>
+        <div class="search-field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <input type="text" id="locationSearch" placeholder="City, state, or Remote...">
+        </div>
+        <button class="btn btn-search" id="btnSearchJobs">Search Jobs</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Selector Tags -->
+  <div class="filter-bar">
+    <span class="filter-label">Quick Filters:</span>
+    <div class="filter-chips">
+      <button class="chip active" data-type="All">All Roles</button>
+      <button class="chip" data-type="Full-time">Full-time</button>
+      <button class="chip" data-type="Part-time">Part-time</button>
+      <button class="chip" data-type="Contract">Contract</button>
+    </div>
+  </div>
+
+  <!-- Indeed Split Layout Workspace -->
+  <main class="jobs-layout-container">
+    
+    <!-- LEFT PANEL: JOBS DIRECTORY LIST -->
+    <section class="jobs-list-panel" id="jobsListContainer">
+      <div class="loading-state">
+        <span class="spinner"></span>
+        <p>Streaming active job roles...</p>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: STICKY DETAIL VIEW -->
+    <section class="job-detail-panel" id="jobDetailContainer">
+      <div class="empty-state">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <h3>Select a position to view details</h3>
+        <p>Choose an active vacancy from the list on the left to read full requirements and submit an application instantly.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- APPLICATION OVERLAY MODAL -->
+  <div id="applyModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="applyJobTitle">Apply for Role</h2>
+          <p id="applyCompanyMeta" style="font-size: 13px; color: var(--color-text-muted); margin-top: 2px;">at Company</p>
+        </div>
+        <button class="btn-close" id="btnCloseApplyModal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      
+      <form id="applyForm">
+        <input type="hidden" id="applyJobId">
+        <input type="hidden" id="applyJobName">
+        <input type="hidden" id="applyCompanyName">
+        <input type="hidden" id="applyLocation">
+        <input type="hidden" id="applyJobType">
+        <input type="hidden" id="applySalary">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="applicantName">Full Name</label>
+            <input type="text" id="applicantName" required placeholder="e.g. Sarah Connor">
+          </div>
+          <div class="form-group">
+            <label for="applicantEmail">Email Address</label>
+            <input type="email" id="applicantEmail" required placeholder="e.g. sarah@example.com">
+          </div>
+          <div class="form-group">
+            <label for="applicantPhone">Phone Number</label>
+            <input type="tel" id="applicantPhone" required placeholder="e.g. +971 50 123 4567">
+          </div>
+          <div class="form-group">
+            <label for="applicantPortfolio">Portfolio URL / Website</label>
+            <input type="url" id="applicantPortfolio" placeholder="e.g. https://github.com/myusername">
+          </div>
+          <div class="form-group span-full">
+            <label for="applicantCoverLetter">Cover Letter / Pitch</label>
+            <textarea id="applicantCoverLetter" required rows="5" placeholder="Tell the hiring manager why you are a perfect fit for this position..."></textarea>
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelApply">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitApplication">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Careers Logic Implementation -->
+  <script type="module" src="careers.js"></script>
+
+</body>
+</html>

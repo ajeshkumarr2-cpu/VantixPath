@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VantixPath Recruiter Portal - Admin Dashboard</title>
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Main Portal Layout -->
+  <div class="portal-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">VP</div>
+        <div class="brand-meta">
+          <h2>VantixPath</h2>
+          <span>Recruiter Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <button class="menu-item active" data-target="dashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="menu-item" data-target="jobs">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Jobs Manager</span>
+        </button>
+        <button class="menu-item" data-target="applicants">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Applicants</span>
+        </button>
+        <button class="menu-item" data-target="roles">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Users & Roles</span>
+        </button>
+        <button class="menu-item" id="btnSignOut" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 16px; border-radius: 0;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar">A</div>
+          <div class="user-info">
+            <h4>Admin Recruiter</h4>
+            <span>admin@vantixpath.app</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      
+      <!-- Top Action Bar -->
+      <header class="top-bar">
+        <div class="header-title">
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSubtitle">Recruiting health and application metrics at a glance</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" id="btnOpenPostModal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Post a New Job
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Content Viewport -->
+      <div class="content-viewport">
+        
+        <!-- SECTION: DASHBOARD OVERVIEW -->
+        <section id="section-dashboard" class="content-section active">
+          <!-- Metrics Dashboard Widgets -->
+          <div class="metrics-grid">
+            <div class="metric-card bg-indigo">
+              <div class="card-glow"></div>
+              <div class="metric-info">
+                <h3>Total Jobs Posted</h3>
+                <span id="metric-jobs-count">0</span>
+                <p>Live listings visible on Android App</p>
+              </div>
+              <div class="metric-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+            </div>
+            <div class="metric-card bg-emerald">
+              <div class="card-glow"></div>
+              <div class="metric-info">
+                <h3>Total Applicants</h3>
+                <span id="metric-applicants-count">0</span>
+                <p>Applications received from candidates</p>
+              </div>
+              <div class="metric-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+            </div>
+            <div class="metric-card bg-cobalt">
+              <div class="card-glow"></div>
+              <div class="metric-info">
+                <h3>Active Recruiter</h3>
+                <span>Firebase Connected</span>
+                <p id="metric-sync-status">Ready and Listening</p>
+              </div>
+              <div class="metric-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Applications Table Widget -->
+          <div class="section-card">
+            <div class="card-header">
+              <h2>Recent Applications</h2>
+              <button class="btn btn-text" id="btnViewAllApplicants">View All</button>
+            </div>
+            <div class="table-container">
+              <table id="recentApplicantsTable">
+                <thead>
+                  <tr>
+                    <th>Candidate</th>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Contact Info</th>
+                    <th>Date Applied</th>
+                    <th>Resume</th>
+                  </tr>
+                </thead>
+                <tbody id="recentApplicantsList">
+                  <tr>
+                    <td colspan="6" class="td-loading">Waiting for data connection...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: JOBS MANAGER -->
+        <section id="section-jobs" class="content-section">
+          <div class="section-card">
+            <div class="card-header">
+              <h2>Active Job Listings</h2>
+              <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></line><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="jobSearchInput" placeholder="Filter jobs by title or company...">
+              </div>
+            </div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Role Title</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Salary Range</th>
+                    <th>Type</th>
+                    <th>Date Posted</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="jobsListTable">
+                  <tr>
+                    <td colspan="7" class="td-loading">Waiting for data connection...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: APPLICANTS TRACKER -->
+        <section id="section-applicants" class="content-section">
+          <div class="section-card">
+            <div class="card-header">
+              <h2>All Submitted Applications</h2>
+              <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></line><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="applicantSearchInput" placeholder="Search applicants by name, email, or role...">
+              </div>
+            </div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Applicant Name</th>
+                    <th>Role Applied For</th>
+                    <th>Company</th>
+                    <th>Contact Info</th>
+                    <th>Cover Letter Snippet</th>
+                    <th>Date Applied</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="applicantsListTable">
+                  <tr>
+                    <td colspan="7" class="td-loading">Waiting for data connection...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: USERS & ROLES DIRECTORY -->
+        <section id="section-roles" class="content-section">
+          <div class="section-card">
+            <div class="card-header">
+              <h2>User Roles Directory</h2>
+              <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="rolesSearchInput" placeholder="Filter users by name, email, or role...">
+              </div>
+            </div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User Profile</th>
+                    <th>Email Address</th>
+                    <th>Phone Number</th>
+                    <th>Current Location</th>
+                    <th>System Role</th>
+                    <th>Last Profile Update</th>
+                  </tr>
+                </thead>
+                <tbody id="rolesListTable">
+                  <tr>
+                    <td colspan="6" class="td-loading">Waiting for data connection...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: POST / EDIT JOB MODAL -->
+  <div id="jobModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Post a New Job</h2>
+        <button class="btn-close" id="btnCloseModal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="jobForm">
+        <input type="hidden" id="editJobKey">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="jobTitle">Job Title</label>
+            <input type="text" id="jobTitle" required placeholder="e.g. Senior Android Engineer">
+          </div>
+          <div class="form-group">
+            <label for="jobCompany">Company Name</label>
+            <input type="text" id="jobCompany" required placeholder="e.g. Vantix Solutions">
+          </div>
+          <div class="form-group">
+            <label for="jobLocation">Location</label>
+            <input type="text" id="jobLocation" required placeholder="e.g. Dubai, UAE (Hybrid)">
+          </div>
+          <div class="form-group">
+            <label for="jobSalary">Salary Range</label>
+            <input type="text" id="jobSalary" required placeholder="e.g. AED 12,000 - 15,000 / month">
+          </div>
+          <div class="form-group">
+            <label for="jobType">Job Type</label>
+            <select id="jobType" required>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Contract">Contract</option>
+            </select>
+          </div>
+          <div class="form-group span-full">
+            <label for="jobDescription">Role Description & Requirements</label>
+            <textarea id="jobDescription" required rows="5" placeholder="Outline the role expectations, key skills, and requirements for the candidate..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitModal">Publish Job</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase v10 SDK Core Integrations -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
