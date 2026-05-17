@@ -5,20 +5,10 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getDatabase, ref, onValue, push, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-
-// Your exact VantixPath Firebase Config mapped from google-services.json
-const firebaseConfig = {
-  apiKey: "AIzaSyDa1SHuUG4iADyqR6FS7JbGFTz91sIqC1s",
-  authDomain: "vantix-path.firebaseapp.com",
-  databaseURL: "https://vantix-path-default-rtdb.firebaseio.com/",
-  projectId: "vantix-path",
-  storageBucket: "vantix-path.firebasestorage.app",
-  messagingSenderId: "783796722495",
-  appId: "1:783796722495:android:88e9d420cebef8d3c8918a"
-};
+import { VantixbaseConfig } from "./vantixbase-config.js";
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
+const app = initializeApp(VantixbaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
 const jobsRef = ref(db, "jobs");
